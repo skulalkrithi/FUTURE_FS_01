@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+@theme {
+  --color-charcoal-900: #0a0a0a;
+  --color-charcoal-800: #121212;
+  --color-charcoal-700: #1a1a1a;
+  --color-charcoal-600: #232323;
+
+  --color-primary-cyan: #00f2fe;
+  --color-primary-blue: #4facfe;
+
+  --font-sans: "Inter", "Montserrat", system-ui, sans-serif;
+
+  --shadow-glass: 0 4px 30px rgba(0, 0, 0, 0.5);
+}
+
+/* Base Styles */
+@layer base {
+  body {
+    @apply bg-charcoal-900 text-white font-sans antialiased overflow-x-hidden;
+  }
+}
+
+/* Custom Glassmorphism Utility */
+@layer utilities {
+  .glass {
+    @apply bg-white/5 backdrop-blur-md border border-white/10 shadow-glass;
+  }
+
+  .glass-card {
+    @apply bg-gradient-to-br from-white/10 to-white/5 backdrop-blur-lg border border-white/10 rounded-2xl shadow-glass transition-all duration-300;
+  }
+
+  .glass-card:hover {
+    @apply border-white/20 from-white/15 to-white/10;
+  }
+
+  /* Subtle Radial Glow Background */
+  .bg-radial-glow {
+    background: radial-gradient(circle at 50% 0%, rgba(79, 172, 254, 0.15), transparent 60%),
+      radial-gradient(circle at 80% 80%, rgba(0, 242, 254, 0.1), transparent 50%);
+  }
+
+  /* Animated Grid Background */
+  .bg-grid-pattern {
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    background-size: 40px 40px;
+    mask-image: radial-gradient(ellipse at center, black 40%, transparent 80%);
+    -webkit-mask-image: radial-gradient(ellipse at center, black 40%, transparent 80%);
+  }
+
+  /* Blob Animations */
+  .animate-blob {
+    animation: blob 10s infinite alternate cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .animation-delay-2000 {
+    animation-delay: 2s;
+  }
+}
+
+@keyframes blob {
+  0% {
+    transform: translate(0px, 0px) scale(1);
+    opacity: 0.05;
+  }
+
+  33% {
+    transform: translate(30px, -50px) scale(1.1);
+    opacity: 0.08;
+  }
+
+  66% {
+    transform: translate(-20px, 20px) scale(0.9);
+    opacity: 0.1;
+  }
+
+  100% {
+    transform: translate(0px, 0px) scale(1);
+    opacity: 0.05;
+  }
+}

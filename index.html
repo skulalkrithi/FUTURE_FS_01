@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>portfolio</title>
+</head>
+
+<body>
+  <div id="root"></div>
+  <script>
+    if (window.location.protocol === 'file:') {
+      document.getElementById('root').innerHTML = `
+          <div style="padding: 40px; text-align: center; font-family: sans-serif; height: 100vh; background: #121212; color: white;">
+            <h1 style="color: #ff4444; margin-bottom: 20px;">⚠️ Please use the Vite Dev Server</h1>
+            <p style="font-size: 18px; line-height: 1.6;">
+              React applications cannot be opened by just double-clicking the <code>index.html</code> file. 
+              <br><br>
+              <strong>To view your website properly:</strong>
+              <br>1. Open your terminal in VSCode
+              <br>2. Run the command: <code style="background: #333; padding: 4px 8px; border-radius: 4px; color: #00f2fe;">npm run dev</code>
+              <br>3. Open the <code style="background: #333; padding: 4px 8px; border-radius: 4px; color: #00f2fe;">http://localhost:5173</code> link in your browser!
+            </p>
+          </div>
+        `;
+    }
+  </script>
+  <script type="module" src="/src/main.jsx"></script>
+</body>
+
+</html>
